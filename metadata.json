@@ -1,0 +1,8 @@
+{
+  "name": "شنطة مصر",
+  "description": "رحلة تفاعلية للأطفال المصريين في السعودية لاكتشاف اللهجة المصرية، الأكلات، العادات، الأماكن التاريخية، ومستقبلهم مع مصر.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
+    --font-body: "Tajawal", "Cairo", system-ui, -apple-system, sans-serif;
+    --brand-teal: #0E6870;
+    --brand-teal-dark: #094F56;
+    --brand-gold: #C4943A;
+    --brand-gold-soft: #F0F4F4;
+    --brand-cream: #F7F6F2;
+    --brand-border: #E2E4E0;
+    --brand-ink: #0D2B30;
+  }
+
+  html {
+    font-family: var(--font-body);
+    direction: rtl;
+    background-color: #F7F6F2;
+    color: #0D2B30;
+  }
+
+  html[dir="rtl"] {
+    direction: rtl;
+  }
+
+  html[dir="ltr"] {
+    direction: ltr;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes floatPoints {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.95);
+  }
+}
+
+.animate-float-points {
+  animation: floatPoints 1.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes kenBurnsMotion {
+  0% {
+    transform: scale(1) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.09) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(1.5%, 0.5%, 0);
+  }
+}
+
+.animate-video-pan {
+  animation: kenBurnsMotion 14s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-points,
+  .animate-video-pan,
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
